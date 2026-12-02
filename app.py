@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 from schema.user_input import UserInput
+from schema.prediction_response import PredictionResponse
 from model.predict import predict_output , MODEL_VERSION , model
 
 app = FastAPI()
@@ -17,7 +18,7 @@ def health_check():
     "model_loaded": model is not None
     }
    
-@app.post("/predict")
+@app.post("/predict", response_model=PredictionResponse)
 def predict_premium(data:UserInput):
     
     user_input = {
